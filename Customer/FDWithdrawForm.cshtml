@@ -1,0 +1,38 @@
+﻿@model IEnumerable<BankModel.Fixed_Deposit_Account>
+@{
+    ViewBag.Title = "Withdraw FD";
+    Layout = "~/Views/Shared/Template.cshtml";
+}
+<h2>Withdraw Fixed Deposit</h2>
+@if (!Model.Any())
+{
+    <p>No FD accounts found.</p>
+}
+else
+{
+    <table class="table">
+        <thead><tr><th>FD ID</th><th>Amount</th><th>ROI</th><th>Start</th><th>End</th><th>Status</th><th>Action</th></tr></thead>
+        <tbody>
+            @foreach (var fd in Model)
+            {
+                <tr>
+                    <td>@fd.FD_ACCOUNT_ID</td>
+                    <td>@(fd.AMOUNT ?? 0)</td>
+                    <td>@(fd.FD_ROI ?? 0)%</td>
+                    <td>@fd.START_DATE.ToString("dd-MM-yyyy")</td>
+                    <td>@(fd.END_DATE?.ToString("dd-MM-yyyy") ?? "-")</td>
+                    <td>@fd.STATUS</td>
+                    <td>
+                        @using (Html.BeginForm("FDWithdraw", "Customer", FormMethod.Post))
+                        {
+                            @Html.AntiForgeryToken()
+                            @Html.Hidden("fdAccountId", fd.ID)
+                            <button type="submit" name="premature" value="false" class="btn btn-sm btn-primary">Withdraw (Mature)</button>
+                            <button type="submit" name="premature" value="true" class="btn btn-sm btn-warning">Withdraw (Premature)</button>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

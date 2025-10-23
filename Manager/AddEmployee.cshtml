@@ -1,0 +1,91 @@
+﻿
+@{
+    ViewBag.Title = "AddEmployee";
+    Layout = "~/Views/Shared/Template.cshtml";
+}
+
+@model BankModel.Employee
+
+
+@{
+    ViewBag.Title = "Add Employee";
+    Layout = "~/Views/Shared/Template.cshtml";
+}
+@if (ViewBag.Message != null)
+{
+    <div class="alert alert-warning">@ViewBag.Message</div>
+}
+
+
+<h2>Add Employee</h2>
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+}
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+}
+
+@using (Html.BeginForm("AddEmployee", "Manager", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.Employee_Name)
+        @Html.TextBoxFor(m => m.Employee_Name, new { @class = "form-control" })
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.E_PAN)
+        @Html.TextBoxFor(m => m.E_PAN, new { @class = "form-control" })
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.E_Mobile)
+        @Html.TextBoxFor(m => m.E_Mobile, new { @class = "form-control" })
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.E_Email)
+        @Html.TextBoxFor(m => m.E_Email, new { @class = "form-control" })
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.E_Address)
+        @Html.TextBoxFor(m => m.E_Address, new { @class = "form-control" })
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.E_DOB)
+        @Html.TextBoxFor(m => m.E_DOB, new { @class = "form-control", type = "date" })
+    </div>
+
+    <div class="form-group">
+        <label>Gender</label><br />
+        @Html.DropDownList("gender", new SelectList(new[] {
+new { Value = "F", Text = "Female" },
+new { Value = "M", Text = "Male" }
+}, "Value", "Text"), "Select Gender", new { @class = "form-control" })
+
+
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.E_Department_ID)
+        @Html.TextBoxFor(m => m.E_Department_ID, new { @class = "form-control" })
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.E_PASSWORD)
+        @Html.PasswordFor(m => m.E_PASSWORD, new { @class = "form-control" })
+    </div>
+
+    <input type="submit" value="Add Employee" class="btn btn-primary" />
+    if (ViewBag.SuccessMessage != null)
+    {
+        <div class="alert alert-success">@ViewBag.SuccessMessage</div>
+    }
+}

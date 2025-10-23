@@ -1,0 +1,45 @@
+﻿
+@{
+    ViewBag.Title = "RemoveEmployee";
+    Layout = "~/Views/Shared/Template.cshtml";
+}
+@{
+    ViewBag.Title = "Remove Employee";
+    Layout = "~/Views/Shared/Template.cshtml";
+}
+
+<h2>Remove Employee</h2>
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+}
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+}
+
+@using (Html.BeginForm("RemoveEmployee", "Manager", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+
+    <div class="form-group">
+        <label for="EmployeeId">Employee ID:</label>
+        <input type="text" name="employeeId" class="form-control" required />
+    </div>
+
+    <input type="submit" value="Remove Employee" class="btn btn-danger" />
+    if (ViewBag.Message != null)
+    {
+        <div class="alert alert-danger">@ViewBag.Message</div>
+    }
+
+    if (ViewBag.SuccessMessage != null)
+    {
+        <div class="alert alert-success">@ViewBag.SuccessMessage</div>
+    }
+}
+
+
+

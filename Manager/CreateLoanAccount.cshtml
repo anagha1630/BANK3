@@ -1,0 +1,56 @@
+﻿@{
+    ViewBag.Title = "Create Loan Account";
+    Layout = "~/Views/Shared/Template.cshtml";
+}
+
+<h2>Create Loan Account</h2>
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+}
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+}
+
+@if (ViewBag.Customer != null)
+{
+    var customer = (BankModel.Customer)ViewBag.Customer;
+    <p><strong>Customer:</strong> @customer.C_NAME (@customer.C_PAN)</p>
+}
+
+@if (ViewBag.LoanAccount != null)
+{
+    <h3>Loan Account Created Successfully</h3>
+    <table class="table table-bordered" style="width:60%; margin:auto;">
+        <tr><th>Loan Account Number</th><td>@ViewBag.LoanAccount.LN_ACCOUNT_ID</td></tr>
+        <tr><th>Loan Amount</th><td>@ViewBag.LoanAmount</td></tr>
+        <tr><th>Rate of Interest</th><td>@ViewBag.Roi%</td></tr>
+        <tr><th>EMI</th><td>@ViewBag.Emi</td></tr>
+    </table>
+}
+
+@using (Html.BeginForm("CreateLoanAccount", "Manager", FormMethod.Post))
+{
+    @Html.Hidden("customerId", (int)Session["CustomerID"])
+
+    <div class="form-group">
+        <label>Loan Amount (minimum ₹10,000):</label>
+        @Html.TextBox("loanAmount", null, new { @class = "form-control", placeholder = "Enter Loan Amount" })
+    </div>
+
+    <div class="form-group">
+        <label>Start Date:</label>
+        @Html.TextBox("startDate", null, new { @class = "form-control", type = "date" })
+    </div>
+
+    <div class="form-group">
+        <label>Tenure (in months):</label>
+        @Html.TextBox("tenure", null, new { @class = "form-control", placeholder = "Enter Tenure" })
+    </div>
+
+    <input type="hidden" name="status" value="Active" />
+
+    <input type="submit" value="Create Loan Account" class="btn btn-primary" />
+}

@@ -1,0 +1,67 @@
+﻿@model BankModel.Savings_Account
+@{
+    ViewBag.Title = "View Account Details";
+    Layout = "~/Views/Shared/Template.cshtml";
+}
+
+<h2 class="text-primary mb-4">Your Account Details</h2>
+
+@if (Model != null && Model.Customer != null)
+{
+    <div style="background:#ffffff; border-radius:8px; padding:25px; box-shadow:0 2px 8px rgba(0,0,0,0.1); max-width:800px; margin:auto;">
+        <table class="table table-bordered table-striped" style="font-size:1.05rem;">
+            <tr>
+                <th>Account ID</th>
+                <td>@Model.SA_ACCOUNT_ID</td>
+            </tr>
+            <tr>
+                <th>Customer ID</th>
+                <td>@Model.Customer.C_ID</td>
+            </tr>
+            <tr>
+                <th>Customer Name</th>
+                <td>@Model.Customer.C_NAME</td>
+            </tr>
+            <tr>
+                <th>Date of Birth</th>
+                <td>@(Model.Customer.C_DOB.ToString("dd-MM-yyyy"))</td>
+            </tr>
+            <tr>
+                <th>PAN</th>
+                <td>@Model.Customer.C_PAN</td>
+            </tr>
+            <tr>
+                <th>Mobile</th>
+                <td>@Model.Customer.C_MOBILE</td>
+            </tr>
+            <tr>
+                <th>Email</th>
+                <td>@Model.Customer.C_EMAIL</td>
+            </tr>
+            <tr>
+                <th>Salary</th>
+                <td>₹@(Model.Customer.C_SALARY?.ToString("N2"))</td>
+            </tr>
+            <tr>
+                <th>Address</th>
+                <td>@Model.Customer.C_ADDRESS</td>
+            </tr>
+            <tr>
+                <th>Current Balance</th>
+                <td><strong>₹@(Model.BALANCE?.ToString("N2"))</strong></td>
+            </tr>
+        </table>
+
+        <div class="text-center mt-4">
+            <a href="@Url.Action("DepositForm", "Customer", new { customerId = Model.Customer.C_ID })" class="btn btn-success mx-2">Deposit</a>
+            <a href="@Url.Action("WithdrawForm", "Customer", new { customerId = Model.Customer.C_ID })" class="btn btn-danger mx-2">Withdraw</a>
+            <a href="@Url.Action("ViewTransactions", "Customer", new { customerId = Model.Customer.C_ID })" class="btn btn-primary mx-2">View Transactions</a>
+        </div>
+    </div>
+}
+else
+{
+    <div class="alert alert-danger mt-3" style="font-size:1.1rem;">
+        ⚠️ Account details not available.
+    </div>
+}

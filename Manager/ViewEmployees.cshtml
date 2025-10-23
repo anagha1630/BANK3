@@ -1,0 +1,55 @@
+﻿
+@{
+    ViewBag.Title = "ViewEmployees";
+    Layout = "~/Views/Shared/Template.cshtml";
+}
+
+@model IEnumerable<BankModel.Employee>
+
+
+@{
+    ViewBag.Title = "View Employees";
+    Layout = "~/Views/Shared/Template.cshtml";
+}
+
+<h2>Employee List</h2>
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+}
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+}
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Employee ID</th>
+            <th>Name</th>
+            <th>PAN</th>
+            <th>Mobile</th>
+            <th>Email</th>
+            <th>Address</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var employee in Model)
+        {
+            <tr>
+                <td>@employee.E_ID</td>
+                <td>@employee.Employee_Name</td>
+                <td>@employee.E_PAN</td>
+                <td>@employee.E_Mobile</td>
+                <td>@employee.E_Email</td>
+                <td>@employee.E_Address</td>
+                <td>
+                    @Html.ActionLink("Remove", "RemoveEmployee", "Manager", new { employeeId = employee.E_ID }, new { @class = "btn btn-danger" })
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

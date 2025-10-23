@@ -1,0 +1,165 @@
+﻿@{
+    ViewBag.Title = "Employee Home";
+    Layout = "~/Views/Shared/Template.cshtml";
+}
+
+<style>
+    body {
+        background: linear-gradient(135deg, #e3f2fd, #e8f5e9);
+        font-family: 'Segoe UI', sans-serif;
+        color: #333;
+        padding-bottom: 80px;
+    }
+
+    .welcome {
+        text-align: center;
+        margin-top: 30px;
+        color: #004d40;
+    }
+
+        .welcome h2 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #00695c;
+        }
+
+    .dashboard {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 25px;
+        margin: 40px auto;
+        max-width: 1000px;
+    }
+
+    .box {
+        background: #ffffff;
+        border-radius: 12px;
+        padding: 25px;
+        width: 280px;
+        text-align: center;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s ease;
+        border-top: 5px solid transparent;
+    }
+
+        .box:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+        }
+
+        .box h3 {
+            font-size: 1.3rem;
+            color: #00796b;
+            margin-bottom: 10px;
+        }
+
+        .box p {
+            font-size: 0.95rem;
+            color: #555;
+            margin-bottom: 20px;
+            min-height: 50px;
+        }
+
+        .box button {
+            background: linear-gradient(90deg, #009688, #26a69a);
+            color: white;
+            font-weight: 600;
+            border: none;
+            border-radius: 6px;
+            padding: 10px 20px;
+            transition: background 0.3s ease;
+            cursor: pointer;
+        }
+
+            .box button:hover {
+                background: linear-gradient(90deg, #00796b, #009688);
+            }
+
+    /* About Section */
+    .about {
+        background: white;
+        padding: 30px;
+        border-radius: 12px;
+        max-width: 800px;
+        margin: 0 auto 50px;
+        box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+    }
+
+        .about h3 {
+            text-align: center;
+            color: #004d40;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .about p {
+            text-align: center;
+            color: #555;
+            font-size: 1rem;
+            margin-bottom: 20px;
+        }
+
+        .about ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+            .about ul li {
+                background: #e0f2f1;
+                margin: 10px 0;
+                padding: 10px 15px;
+                border-radius: 6px;
+                font-weight: 500;
+                color: #004d40;
+            }
+</style>
+
+<div class="welcome">
+    <h2>Welcome Employee 👋</h2>
+    <p style="color:#00796b;">Manage customer accounts efficiently and securely</p>
+</div>
+
+<div class="dashboard">
+    <div class="box">
+        <h3>💰 Add Savings Account</h3>
+        <p>Open a new savings account for a customer.</p>
+        <button onclick="window.location.href='@Url.Action("OpenAccount","Employee")'">Add</button>
+    </div>
+
+    <div class="box">
+        <h3>🏦 Add Fixed Deposit</h3>
+        <p>Create FD account with customer details.</p>
+        <button onclick="window.location.href='@Url.Action("OpenFDAccount","Employee")'">Add</button>
+    </div>
+
+    <div class="box">
+        <h3>🏡 Add Loan</h3>
+        <p>Provide a home loan account to a customer.</p>
+        <button onclick="window.location.href='@Url.Action("OpenLoanAccount","Employee")'">Add</button>
+    </div>
+
+    <div class="box">
+        <h3>📊 View Transactions</h3>
+        <p>Check all customers’ Savings, FD, and Loan transactions.</p>
+        <button onclick="window.location.href='@Url.Action("ViewTransactions","Employee")'">View</button>
+    </div>
+
+    <div class="box">
+        <h3>❌ Close Account</h3>
+        <p>Close an existing savings account.</p>
+        <button onclick="window.location.href='@Url.Action("CloseAccount","Employee")'">Close</button>
+    </div>
+</div>
+
+<div class="about">
+    <h3>About Our Bank</h3>
+    <p>We aim to empower employees with efficient tools to manage customer accounts and provide seamless banking services.</p>
+
+    <ul>
+        <li>🚀 Quick customer onboarding</li>
+        <li>💹 Easy FD and Loan management</li>
+        <li>🔒 Secure transaction history access</li>
+        <li>🤝 Customer-first service approach</li>
+    </ul>
+</div>

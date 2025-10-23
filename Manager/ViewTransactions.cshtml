@@ -1,0 +1,152 @@
+﻿@model BankModel.ViewModel.ManagerViewTransactionsViewModel
+@{
+    ViewBag.Title = "View Transactions";
+    Layout = "~/Views/Shared/Template.cshtml";
+}
+
+<!-- Bootstrap + DataTables CSS -->
+<link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css" />
+<link rel="stylesheet" href="https://cdn.datatables.net/buttons/2.4.1/css/buttons.dataTables.min.css" />
+
+<div class="container mt-4">
+    <h2 class="text-center text-primary mb-4">All Customer Transactions</h2>
+
+    <ul class="nav nav-tabs" id="txnTabs" role="tablist">
+        <li class="nav-item">
+            <a class="nav-link active" id="savings-tab" data-toggle="tab" href="#savings" role="tab">💰 Savings Transactions</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" id="fd-tab" data-toggle="tab" href="#fd" role="tab">🏦 FD Transactions</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" id="loan-tab" data-toggle="tab" href="#loan" role="tab">🏡 Loan Transactions</a>
+        </li>
+    </ul>
+
+    <div class="tab-content mt-4">
+        <!-- SAVINGS -->
+        <div class="tab-pane fade show active" id="savings" role="tabpanel">
+            <table id="tblSavings" class="display nowrap table table-striped table-bordered" style="width:100%">
+                <thead class="thead-dark">
+                    <tr>
+                        <th>Transaction ID</th>
+                        <th>Account ID</th>
+                        <th>Date</th>
+                        <th>Deposit</th>
+                        <th>Withdrawal</th>
+                        <th>Amount</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var s in Model.SavingsTransactions)
+                    {
+                        <tr>
+                            <td>@s.ST_TRANSACTION_ID</td>
+                            <td>@s.ST_ACCOUNT_ID</td>
+                            <td>@(s.ST_TRANSACTION_DATE.HasValue ? s.ST_TRANSACTION_DATE.Value.ToString("dd-MM-yyyy") : "-")</td>
+
+                            <td>@(s.ST_DEPOSIT.HasValue ? "₹" + s.ST_DEPOSIT.Value.ToString("N2") : "-")</td>
+                            <td>@(s.ST_WITHDRAWL.HasValue ? "₹" + s.ST_WITHDRAWL.Value.ToString("N2") : "-")</td>
+                            <td>@(s.ST_AMOUNT.HasValue ? "₹" + s.ST_AMOUNT.Value.ToString("N2") : "-")</td>
+
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <!-- FD -->
+        <div class="tab-pane fade" id="fd" role="tabpanel">
+            <table id="tblFd" class="display nowrap table table-striped table-bordered" style="width:100%">
+                <thead class="thead-dark">
+                    <tr>
+                        <th>Transaction ID</th>
+                        <th>FD Account ID</th>
+                        <th>Date</th>
+                        <th>Amount</th>
+                        <th>Pre-closure Amount</th>
+                        <th>Type</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var f in Model.FDTransactions)
+                    {
+                        <tr>
+                            <td>@f.FT_TRANSACTION_ID</td>
+                            <td>@f.FT_ACCOUNT_ID</td>
+                            <td>@f.FT_TRANSACTION_DATE?.ToString("dd-MM-yyyy")</td>
+                            <td>@(f.FT_AMOUNT.HasValue ? "₹" + f.FT_AMOUNT.Value.ToString("N2") : "-")</td>
+                            <td>@(f.FT_PRECLOSURE.HasValue ? "₹" + f.FT_PRECLOSURE.Value.ToString("N2") : "-")</td>
+                            <td>@(f.FT_PRECLOSURE.HasValue ? "Premature Withdrawal" : "Maturity Withdrawal")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <!-- LOAN -->
+        <div class="tab-pane fade" id="loan" role="tabpanel">
+            <table id="tblLoan" class="display nowrap table table-striped table-bordered" style="width:100%">
+                <thead class="thead-dark">
+                    <tr>
+                        <th>Transaction ID</th>
+                        <th>Loan Account ID</th>
+                        <th>Date</th>
+                        <th>EMI Paid</th>
+                        <th>Preclose Amount</th>
+                        <th>Tenure</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var l in Model.LoanTransactions)
+                    {
+                        <tr>
+                            <td>@l.LT_TRANSACTION_ID</td>
+                            <td>@l.LT_ACCOUNT_ID</td>
+                            <td>@l.LT_TRANSACTION_DATE?.ToString("dd-MM-yyyy")</td>
+                            <td>@(l.LT_EMI.HasValue ? "₹" + l.LT_EMI.Value.ToString("N2") : "-")</td>
+                            <td>@(l.LT_PRECLOSE.HasValue ? "₹" + l.LT_PRECLOSE.Value.ToString("N2") : "-")</td>
+                            <td>@(l.LT_TENURE ?? 0)</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- jQuery + DataTables JS -->
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/buttons/2.4.1/js/dataTables.buttons.min.js"></script>
+<script src="https://cdn.datatables.net/buttons/2.4.1/js/buttons.html5.min.js"></script>
+<script src="https://cdn.datatables.net/buttons/2.4.1/js/buttons.print.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+
+<script>
+    $(document).ready(function () {
+        function initTable(selector) {
+            $(selector).DataTable({
+                dom: 'Bfrtip',
+                buttons: [
+                    { extend: 'csv', text: 'Export CSV', className: 'btn btn-sm btn-outline-secondary' },
+                    { extend: 'excel', text: 'Export Excel', className: 'btn btn-sm btn-outline-success' },
+                    { extend: 'print', text: 'Print', className: 'btn btn-sm btn-outline-primary' }
+                ],
+                pageLength: 10,
+                order: [],
+                responsive: true
+            });
+        }
+
+        initTable("#tblSavings");
+        initTable("#tblFd");
+        initTable("#tblLoan");
+        $('a[data-toggle="tab"]').on('shown.bs.tab', function (e) {
+            $($.fn.dataTable.tables(true)).DataTable()
+                .columns.adjust()
+                .responsive.recalc();
+        });
+
+    });
+</script>

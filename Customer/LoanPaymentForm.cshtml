@@ -1,0 +1,79 @@
+﻿@model IEnumerable<BankModel.Home_Loan_Account>
+@{
+    ViewBag.Title = "Loan Payment / Foreclose";
+    Layout = "~/Views/Shared/Template.cshtml";
+}
+
+<h2>Loan Payment / Foreclose</h2>
+
+@if (!Model.Any())
+{
+    <p>No active loan accounts found.</p>
+}
+else
+{
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Loan ID</th>
+                <th>Amount</th>
+                <th>EMI</th>
+                <th>Tenure (Months)</th>
+                <th>Rate of Interest</th>
+                <th>Status</th>
+                <th>Pay EMI</th>
+                <th>Foreclose</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var loan in Model)
+            {
+                <tr>
+                    <td>@loan.LN_ACCOUNT_ID</td>
+                    <td>₹@(loan.LOAN_AMOUNT ?? 0)</td>
+                    <td>₹@(loan.EMI ?? 0)</td>
+                    <td>@(loan.TENURE ?? 0)</td>
+                    <td>@(loan.LN_ROI ?? 0)%</td>
+                    <td>@loan.STATUS</td>
+                    <td>
+                        @using (Html.BeginForm("LoanPayment", "Customer", FormMethod.Post))
+                        {
+                            @Html.AntiForgeryToken()
+                            @Html.Hidden("loanId", loan.ID)
+                            <input type="hidden" name="foreclose" value="false" />
+                            <input type="number" name="amount" step="0.01" min="0.01" value="@loan.EMI" class="form-control" style="width:120px;" />
+                            <button type="submit" class="btn btn-success btn-sm mt-1">Pay EMI</button>
+                        }
+                    </td>
+                    <td>
+                        @using (Html.BeginForm("LoanPayment", "Customer", FormMethod.Post))
+                        {
+                            @Html.AntiForgeryToken()
+                            @Html.Hidden("loanId", loan.ID)
+                            <input type="hidden" name="foreclose" value="true" />
+                            <input type="number" name="amount" step="0.01" min="0.01" value="@loan.LOAN_AMOUNT" class="form-control" style="width:120px;" />
+                            <button type="submit" class="btn btn-danger btn-sm mt-1">Foreclose</button>
+                        }
+                    </td>
+                </tr>
+
+                if (TempData["SuccessMessage"] != null)
+                {
+                    <tr>
+                        <td colspan="8">
+                            <div class="alert alert-success text-center">@TempData["SuccessMessage"]</div>
+                        </td>
+                    </tr>
+                }
+                if (TempData["ErrorMessage"] != null)
+                {
+                    <tr>
+                        <td colspan="8">
+                            <div class="alert alert-danger text-center">@TempData["ErrorMessage"]</div>
+                        </td>
+                    </tr>
+                }
+            }
+        </tbody>
+    </table>
+}

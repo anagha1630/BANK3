@@ -1,0 +1,36 @@
+﻿@{
+    ViewBag.Title = "Open FD Account";
+    Layout = "~/Views/Shared/Template.cshtml";
+}
+
+<h2>Open FD Account</h2>
+
+@using (Html.BeginForm("OpenFDAccount", "Employee", FormMethod.Post))
+{
+    <label>Enter PAN Number:</label>
+    <br />
+    @Html.TextBox("pan", null, new { @class = "form-control", placeholder = "Enter PAN Number" })
+    <br />
+    <input type="submit" value="Submit" class="btn btn-primary" />
+}
+
+@if (ViewBag.Message != null)
+{
+    <p class="text-danger text-center mt-2">@ViewBag.Message</p>
+}
+
+@if (ViewBag.Customer != null)
+{
+    var customer = (BankModel.Customer)ViewBag.Customer;
+    <h3>Customer Details:</h3>
+    <table class="table table-bordered" style="width:60%; margin:auto;">
+        <tr><th>Name</th><td>@customer.C_NAME</td></tr>
+        <tr><th>PAN</th><td>@customer.C_PAN</td></tr>
+        <tr><th>Email</th><td>@customer.C_EMAIL</td></tr>
+        <tr><th>Mobile</th><td>@customer.C_MOBILE</td></tr>
+    </table>
+
+    <div class="text-center mt-3">
+        @Html.ActionLink("Add FD Account", "CreateFDAccount", "Employee", new { customerId = customer.ID }, new { @class = "btn btn-success" })
+    </div>
+}

@@ -1,0 +1,36 @@
+﻿@model BankModel.Savings_Account
+@{
+    ViewBag.Title = "WithdrawForm";
+    Layout = "~/Views/Shared/Template.cshtml";
+}
+
+<h2>Withdraw from Savings Account</h2>
+
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["ErrorMessage"]
+    </div>
+}
+
+
+@using (Html.BeginForm("Withdraw", "Customer", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+
+    <input type="hidden" name="customerId" value="@(Model?.Customer?.C_ID ?? ViewBag.CustomerId)" />
+
+    <div>
+        <label>Current Balance: @((Model?.BALANCE ?? 0m).ToString("F2"))</label>
+    </div>
+    <div>
+        <label>Withdraw Amount:</label>
+        <input type="number" name="amount" required step="0.01" min="0.01" />
+    </div>
+    <button type="submit">Withdraw</button>
+}
+
+@*@if (TempData["SuccessMessage"] != null)
+    {<div class="alert alert-success">@TempData["SuccessMessage"]</div>}*@
+

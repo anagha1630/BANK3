@@ -1,0 +1,163 @@
+﻿@{
+    ViewBag.Title = "Register";
+    Layout = "~/Views/Shared/Template.cshtml";
+}
+
+<h2>Register</h2>
+
+@using (Html.BeginForm("Register", "Home", FormMethod.Post))
+{
+    <div style="max-width:600px;margin:auto;padding:20px;border:1px solid #ccc;">
+
+        <div>
+            <label>User Type</label><br />
+            @Html.DropDownList("userType", new SelectList(new[] { "Customer", "Employee" }), "Select User Type", new { @class = "form-control" })
+            <br />
+        </div>
+
+        <div>
+            <label>Name</label><br />
+            @Html.TextBox("name", null, new { @class = "form-control" })<br />
+        </div>
+
+        <div>
+            <label>Date of Birth</label><br />
+            @Html.TextBox("dob", null, new { type = "date", @class = "form-control" })<br />
+        </div>
+
+        <div>
+            <label>PAN</label><br />
+            @Html.TextBox("pan", null, new { @class = "form-control" })<br />
+        </div>
+
+        <div>
+            <label>Mobile</label><br />
+            @Html.TextBox("mobile", null, new { @class = "form-control" })<br />
+        </div>
+
+        <div>
+            <label>Email</label><br />
+            @Html.TextBox("email", null, new { @class = "form-control" })<br />
+        </div>
+
+        <div id="salaryDiv">
+            <label>Salary (Customers only)</label><br />
+            @Html.TextBox("salary", null, new { @class = "form-control" })<br />
+        </div>
+
+        <div id="deptDiv" style="display:none;">
+            <label>Department ID (Employees only)</label><br />
+            @Html.TextBox("deptId", null, new { @class = "form-control" })<br />
+        </div>
+
+        <div>
+            <label>Address</label><br />
+            @Html.TextArea("address", null, new { @class = "form-control", rows = "3" })<br />
+        </div>
+
+        <div>
+            <label>Gender</label><br />
+            @Html.DropDownList("gender", new SelectList(new[] {
+    new { Value = "F", Text = "Female" },
+    new { Value = "M", Text = "Male" }
+}, "Value", "Text"), "Select Gender", new { @class = "form-control" })
+
+        </div>
+
+        <div>
+            <label>Password</label><br />
+            @Html.Password("password", null, new { @class = "form-control" })<br />
+        </div>
+
+        <button type="submit" class="btn btn-success">Register</button>
+
+        <br /><br />
+        <span style="color:green">@ViewBag.Message</span><br />
+        <a href="@Url.Action("Login","Home")">Already registered? Login here</a>
+    </div>
+}
+
+<script>
+
+    document.querySelector("select[name='userType']").addEventListener('change', function () {
+        var val = this.value;
+        var salaryDiv = document.getElementById("salaryDiv");
+        var deptDiv = document.getElementById("deptDiv");
+
+        if (val === 'Customer') {
+            salaryDiv.style.display = 'block';
+            deptDiv.style.display = 'none';
+        } else if (val === 'Employee') {
+            salaryDiv.style.display = 'none';
+            deptDiv.style.display = 'block';
+        } else {
+            salaryDiv.style.display = 'none';
+            deptDiv.style.display = 'none';
+        }
+    });
+
+
+    document.querySelector("select[name='userType']").dispatchEvent(new Event('change'));
+
+
+    document.querySelector("form").addEventListener("submit", function (e) {
+        let isValid = true;
+
+        document.querySelectorAll(".text-danger").forEach(el => el.remove());
+
+        function showError(inputName, message) {
+            const input = document.querySelector(`[name='${inputName}']`);
+            const error = document.createElement("div");
+            error.className = "text-danger";
+            error.innerText = message;
+            input.parentElement.appendChild(error);
+            isValid = false;
+        }
+
+        const name = document.querySelector("[name='name']").value.trim();
+        if (!/^[A-Za-z\s]+$/.test(name)) {
+            showError("name", "Name should contain only letters and spaces.");
+        }
+
+        const mobile = document.querySelector("[name='mobile']").value.trim();
+        if (!/^\d{10}$/.test(mobile)) {
+            showError("mobile", "Mobile number must be exactly 10 digits.");
+        }
+
+        const dob = document.querySelector("[name='dob']").value;
+        const dobDate = new Date(dob);
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        if (!dob || dobDate >= today) {
+            showError("dob", "Date of Birth must be in the past.");
+        }
+
+        const pan = document.querySelector("[name='pan']").value.trim();
+        if (!/^[A-Za-z]{4}\d{4}$/.test(pan)) {
+            showError("pan", "PAN must be 4 letters followed by 4 digits.");
+        }
+
+        const userType = document.querySelector("[name='userType']").value;
+        if (userType === "Customer") {
+            const salaryInput = document.querySelector("[name='salary']");
+            const salary = salaryInput.value.trim();
+            const salaryValue = parseFloat(salary);
+
+            if (!salary) {
+                showError("salary", "Salary is required for customers.");
+            } else if (isNaN(salaryValue) || salaryValue <= 0) {
+                showError("salary", "Salary must be a number greater than 0.");
+            }
+        } else if (userType === "Employee") {
+            const deptId = document.querySelector("[name='deptId']").value.trim();
+            if (!deptId) {
+                showError("deptId", "Department ID is required for employees.");
+            }
+        }
+
+
+        if (!isValid) {
+            e.preventDefault();
+        }
+    });
+</script>

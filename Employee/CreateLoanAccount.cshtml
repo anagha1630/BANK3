@@ -1,0 +1,34 @@
+﻿@{
+    ViewBag.Title = "Create Loan Account";
+    Layout = "~/Views/Shared/Template.cshtml";
+}
+
+<h2>Create Loan Account</h2>
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+}
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+}
+
+@using (Html.BeginForm("CreateLoanAccount", "Employee", FormMethod.Post))
+{
+    @Html.Hidden("customerId", (int)Session["CustomerID"])
+
+    <label>Loan Amount (min ₹10,000):</label>
+    @Html.TextBox("loanAmount", null, new { @class = "form-control" })
+    <br />
+
+    <label>Start Date:</label>
+    @Html.TextBox("startDate", null, new { @class = "form-control", type = "date" })
+    <br />
+
+    <label>Tenure (months):</label>
+    @Html.TextBox("tenure", null, new { @class = "form-control" })
+    <br />
+
+    <input type="submit" value="Create Loan Account" class="btn btn-primary" />
+}

@@ -1,0 +1,32 @@
+﻿
+@{
+    ViewBag.Title = "CustomerDetailsForLoan";
+    Layout = "~/Views/Shared/Template.cshtml";
+}
+
+@{
+    ViewBag.Title = "Customer Details for Loan";
+    Layout = "~/Views/Shared/Template.cshtml";
+}
+
+<h2>Customer Details</h2>
+
+<table class="table table-bordered" style="width:70%; margin:auto;">
+    <tr><th>Name</th><td>@Model.C_NAME</td></tr>
+    <tr><th>PAN</th><td>@Model.C_PAN</td></tr>
+    <tr><th>Mobile</th><td>@Model.C_MOBILE</td></tr>
+    <tr><th>Email</th><td>@Model.C_EMAIL</td></tr>
+    <tr><th>Salary</th><td>@Model.C_SALARY</td></tr>
+    <tr><th>Address</th><td>@Model.C_ADDRESS</td></tr>
+    <tr><th>Gender</th><td>@Model.C_GENDER</td></tr>
+</table>
+
+<br />
+<div style="text-align:center;">
+    <!-- Link to Create Loan Account -->
+    @Html.ActionLink("Create Loan Account", "CreateLoanAccount", "Manager", null, new { @class = "btn btn-success" })
+    <!-- Back to Home or any other action -->
+    @Html.ActionLink("Back to Home", "Index", "Manager", null, new { @class = "btn btn-secondary" })
+</div>
+
+

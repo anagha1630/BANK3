@@ -1,0 +1,35 @@
+﻿@model BankModel.ViewModel.FDAccountViewModel
+@{
+    ViewBag.Title = "Create FD Account";
+    Layout = "~/Views/Shared/Template.cshtml";
+}
+
+<h2>Create Fixed Deposit (FD) Account</h2>
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+}
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+}
+
+@using (Html.BeginForm("CreateFDAccount", "Employee", FormMethod.Post))
+{
+    @Html.HiddenFor(m => m.CustomerId)
+
+    <label>Start Date:</label>
+    @Html.TextBoxFor(m => m.StartDate, new { @class = "form-control", type = "date" })
+    <br />
+
+    <label>End Date:</label>
+    @Html.TextBoxFor(m => m.EndDate, new { @class = "form-control", type = "date" })
+    <br />
+
+    <label>FD Amount (Min ₹10,000):</label>
+    @Html.TextBoxFor(m => m.Amount, new { @class = "form-control", type = "number", min = "10000" })
+    <br />
+
+    <input type="submit" value="Create FD Account" class="btn btn-primary" />
+}

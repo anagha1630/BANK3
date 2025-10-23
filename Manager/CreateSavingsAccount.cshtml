@@ -1,0 +1,35 @@
+﻿
+@{
+    ViewBag.Title = "CreateSavingsAccount";
+    Layout = "~/Views/Shared/Template.cshtml";
+}
+
+<h2>CreateSavingsAccount</h2>
+@{
+    ViewBag.Title = "Create Savings Account";
+    Layout = "~/Views/Shared/Template.cshtml";  // Your layout
+}
+
+<h2>Create Savings Account</h2>
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+}
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+}
+
+<p>Customer: @ViewBag.Customer?.C_NAME (@ViewBag.Customer?.C_PAN)</p>
+
+@using (Html.BeginForm("CreateSavingsAccount", "Manager", FormMethod.Post))
+{
+    <label>Initial Deposit Amount (minimum 1000):</label>
+    <br />
+    @Html.TextBox("initialBalance", null, new { @class = "form-control", placeholder = "Enter amount" })
+    <br />
+    <input type="submit" value="Create Account" class="btn btn-primary" />
+}
+
+

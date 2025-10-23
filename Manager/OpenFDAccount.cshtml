@@ -1,0 +1,44 @@
+﻿
+@{
+    ViewBag.Title = "OpenFDAccount";
+    Layout = "~/Views/Shared/Template.cshtml";
+}
+
+
+
+<h2>Open FD Account</h2>
+
+@using (Html.BeginForm("OpenFDAccount", "Manager", FormMethod.Post))
+{
+    <label>Enter PAN Number:</label>
+    <br />
+    @Html.TextBox("pan", null, new { @class = "form-control", placeholder = "Enter PAN Number", id = "pan" })
+    <br />
+    <div id="panError" style="color: red; display: none;">PAN must be 4 letters followed by 4 digits.</div>
+    <br />
+    <input type="submit" value="Submit" class="btn btn-primary" />
+}
+
+@if (ViewBag.Message != null)
+{
+    <p style="color:red; text-align:center;">@ViewBag.Message</p>
+}
+
+@if (ViewBag.Customer != null)
+{
+    var customer = (BankModel.Customer)ViewBag.Customer;
+    <h3>Customer Details:</h3>
+    <table class="table table-bordered" style="width:60%; margin:auto;">
+        <tr><th>Name</th><td>@customer.C_NAME</td></tr>
+        <tr><th>PAN</th><td>@customer.C_PAN</td></tr>
+        <tr><th>Mobile</th><td>@customer.C_MOBILE</td></tr>
+        <tr><th>Email</th><td>@customer.C_EMAIL</td></tr>
+        <tr><th>Salary</th><td>@customer.C_SALARY</td></tr>
+        <tr><th>Address</th><td>@customer.C_ADDRESS</td></tr>
+        <tr><th>Gender</th><td>@customer.C_GENDER</td></tr>
+    </table>
+
+    <div style="text-align:center; margin-top:20px;">
+        @Html.ActionLink("Add FD Account", "CreateFDAccount", "Manager", new { customerId = customer.ID }, new { @class = "btn btn-success" })
+    </div>
+}

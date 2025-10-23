@@ -1,0 +1,28 @@
+﻿@model BankModel.Savings_Account
+@{
+    ViewBag.Title = "DepositForm";
+    Layout = "~/Views/Shared/Template.cshtml";
+}
+
+<h2>Deposit to Savings Account</h2>
+
+@using (Html.BeginForm("Deposit", "Customer", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+    <input type="hidden" name="customerId" value="@Model.Customer.C_ID" />
+
+
+    @*<div>
+            <label>Current Balance: @Model?.BALANCE</label>
+        </div>*@
+    <div>
+        <label>Deposit Amount:</label>
+        <input type="number" name="amount" required step="0.01" min="0.01" />
+    </div>
+    <button type="submit">Deposit</button>
+}
+
+@if (TempData["SuccessMessage"] != null)
+{<div class="alert alert-success">@TempData["SuccessMessage"]</div>}
+@*@if (TempData["ErrorMessage"] != null)
+    {<div class="alert alert-danger">@TempData["ErrorMessage"]<*@
